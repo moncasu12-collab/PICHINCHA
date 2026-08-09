@@ -3,12 +3,14 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useLocation } from 'wouter';
 import { motion } from 'framer-motion';
+import { useQueryClient } from '@tanstack/react-query';
 import logo from '@assets/IMG_0617_1786309643403.jpeg';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { useAdminLogin } from '@workspace/api-client-react';
+import { useAdminLogin, getGetAdminMeQueryKey } from '@workspace/api-client-react';
+import { storeAdminToken } from '@/lib/admin-auth';
 import { toast } from 'sonner';
 
 const loginSchema = z.object({
@@ -20,6 +22,7 @@ type LoginValues = z.infer<typeof loginSchema>;
 
 export default function AdminLogin() {
   const [, setLocation] = useLocation();
+  const queryClient = useQueryClient();
   const loginMutation = useAdminLogin();
 
   const form = useForm<LoginValues>({
@@ -34,7 +37,13 @@ export default function AdminLogin() {
     loginMutation.mutate(
       { data },
       {
-        onSuccess: () => {
+        onSuccess: (data) => {
+          // Store the token returned by the server so all future requests
+          // include Authorization: Bearer <token> regardless of cookie state.
+          const token = (data as { token?: string }).token;
+          if (token) storeAdminToken(token);
+          // Clear stale 401 cache so dashboard fetches fresh session data
+          queryClient.resetQueries({ queryKey: getGetAdminMeQueryKey() });
           setLocation('/admin');
         },
         onError: () => {

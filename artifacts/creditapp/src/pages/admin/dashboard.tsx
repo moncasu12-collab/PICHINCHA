@@ -17,6 +17,7 @@ import { es } from 'date-fns/locale';
 import * as XLSX from 'xlsx';
 
 import logo from '@assets/IMG_0617_1786309643403.jpeg';
+import { clearAdminToken } from '@/lib/admin-auth';
 import {
   useGetAdminMe,
   useAdminLogout,
@@ -57,14 +58,15 @@ export default function AdminDashboard() {
   const [searchTerm, setSearchTerm] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
 
-  // Protect route
-  const { data: session, isLoading: sessionLoading, isError: sessionError } = useGetAdminMe();
+  // Protect route — wait for both initial load AND any background re-fetch to settle
+  // before deciding to redirect, so stale 401 cache from before login doesn't fire immediately.
+  const { data: session, isLoading: sessionLoading, isError: sessionError, isFetching } = useGetAdminMe();
 
   useEffect(() => {
-    if (!sessionLoading && (sessionError || !session?.success)) {
+    if (!sessionLoading && !isFetching && (sessionError || !session?.success)) {
       setLocation('/admin/login');
     }
-  }, [session, sessionError, sessionLoading, setLocation]);
+  }, [session, sessionError, sessionLoading, isFetching, setLocation]);
 
   useEffect(() => {
     const timer = setTimeout(() => setDebouncedSearch(searchTerm), 500);
@@ -82,7 +84,10 @@ export default function AdminDashboard() {
 
   const handleLogout = () => {
     logoutMutation.mutate(undefined, {
-      onSuccess: () => setLocation('/admin/login')
+      onSuccess: () => {
+        clearAdminToken();
+        setLocation('/admin/login');
+      }
     });
   };
 
