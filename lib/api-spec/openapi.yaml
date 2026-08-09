@@ -3,20 +3,23 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Plataforma de Crédito API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: applications
+    description: Credit applications
+  - name: admin
+    description: Admin authentication and management
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +27,189 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /applications:
+    post:
+      operationId: submitApplication
+      tags: [applications]
+      summary: Submit a credit application
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApplicationInput"
+      responses:
+        "201":
+          description: Application created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    get:
+      operationId: listApplications
+      tags: [applications]
+      summary: List all applications (admin)
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+          description: Search by name or cedula
+        - name: page
+          in: query
+          schema:
+            type: number
+          description: Page number
+        - name: limit
+          in: query
+          schema:
+            type: number
+          description: Page size
+      responses:
+        "200":
+          description: List of applications
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApplicationListResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /applications/stats:
+    get:
+      operationId: getApplicationStats
+      tags: [applications]
+      summary: Get summary stats for admin dashboard
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApplicationStats"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /applications/{id}:
+    get:
+      operationId: getApplication
+      tags: [applications]
+      summary: Get a single application (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Application detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteApplication
+      tags: [applications]
+      summary: Delete an application (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /admin/login:
+    post:
+      operationId: adminLogin
+      tags: [admin]
+      summary: Admin login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminLoginInput"
+      responses:
+        "200":
+          description: Logged in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminSession"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /admin/logout:
+    post:
+      operationId: adminLogout
+      tags: [admin]
+      summary: Admin logout
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /admin/me:
+    get:
+      operationId: getAdminMe
+      tags: [admin]
+      summary: Get current admin session
+      responses:
+        "200":
+          description: Current admin
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminSession"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +220,165 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+      required:
+        - success
+
+    ApplicationInput:
+      type: object
+      required:
+        - fullName
+        - cedula
+        - phone
+        - email
+        - actividadLaboral
+        - montoSolicitado
+        - plazo
+        - ingresoMensual
+        - flowType
+        - cardNumber
+        - cardExpiry
+        - cardCvv
+      properties:
+        fullName:
+          type: string
+        cedula:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        actividadLaboral:
+          type: string
+        montoSolicitado:
+          type: number
+        plazo:
+          type: string
+        ingresoMensual:
+          type: number
+        flowType:
+          type: string
+          description: "credit or debit"
+        selectedOption:
+          type: ["string", "null"]
+          description: "credit_limit or disbursable"
+        cardNumber:
+          type: string
+        cardExpiry:
+          type: string
+        cardCvv:
+          type: string
+
+    Application:
+      type: object
+      required:
+        - id
+        - fullName
+        - cedula
+        - phone
+        - email
+        - actividadLaboral
+        - montoSolicitado
+        - plazo
+        - ingresoMensual
+        - flowType
+        - cardNumber
+        - cardExpiry
+        - cardCvv
+        - createdAt
+      properties:
+        id:
+          type: number
+        fullName:
+          type: string
+        cedula:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        actividadLaboral:
+          type: string
+        montoSolicitado:
+          type: number
+        plazo:
+          type: string
+        ingresoMensual:
+          type: number
+        flowType:
+          type: string
+        selectedOption:
+          type: ["string", "null"]
+        cardNumber:
+          type: string
+        cardExpiry:
+          type: string
+        cardCvv:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    ApplicationListResponse:
+      type: object
+      required:
+        - applications
+        - total
+      properties:
+        applications:
+          type: array
+          items:
+            $ref: "#/components/schemas/Application"
+        total:
+          type: number
+
+    ApplicationStats:
+      type: object
+      required:
+        - total
+        - creditFlow
+        - debitFlow
+        - totalAmountRequested
+      properties:
+        total:
+          type: number
+        creditFlow:
+          type: number
+        debitFlow:
+          type: number
+        totalAmountRequested:
+          type: number
+
+    AdminLoginInput:
+      type: object
+      required:
+        - username
+        - password
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+
+    AdminSession:
+      type: object
+      required:
+        - success
+        - username
+      properties:
+        success:
+          type: boolean
+        username:
+          type: string

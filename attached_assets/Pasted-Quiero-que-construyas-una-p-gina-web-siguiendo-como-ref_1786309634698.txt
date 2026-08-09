@@ -1,0 +1,845 @@
+Quiero que construyas  una página web, siguiendo como referencia visual los colores del logo que te envié 
+
+
+
+IMPORTANTE:
+
+- Las pantallas deben estar conectadas mediante navegación.
+
+- Mantén el diseño moderno, limpio y responsive para celular y computadora.
+
+- Usa una apariencia profesional de una plataforma financiera..
+
+- Conserva la estructura visual, tamaños, espaciados, tipografía, botones, tarjetas y distribución de las imágenes de referencia, pero usando branding ficticio.
+
+
+
+==================================================
+
+PANTALLA 1 — FORMULARIO / "SELECCIONE"
+
+==================================================
+
+
+
+Esta es la PRIMERA pantalla.
+
+
+
+Crear una pantalla de solicitud de crédito con una tarjeta blanca grande, bordes redondeados y sombra muy ligera.
+
+
+
+En la parte superior:
+
+
+
+- Logo/nombre de la plataforma .
+
+- Un pequeño selector que diga "Ecuador".
+
+- Título:
+
+  "Solicitud de Crédito Personal/Empresa"
+
+- Subtítulo:
+
+  "Completa los datos para realizar la evaluación."
+
+
+
+Después colocar los siguientes campos, exactamente en este orden:
+
+
+
+1. NOMBRES Y APELLIDOS *
+
+   Placeholder:
+
+   "Ej. Juan Pérez"
+
+
+
+2. CÉDULA DE IDENTIDAD *
+
+   Placeholder:
+
+   "Ej. 1712345678"
+
+
+
+3. CELULAR / WHATSAPP *
+
+   Placeholder:
+
+   "Ej. 0991234567"
+
+
+
+4. CORREO ELECTRÓNICO *
+
+   Placeholder:
+
+   "correo@ejemplo.com"
+
+
+
+5. ACTIVIDAD LABORAL *
+
+   Crear un menú desplegable con:
+
+
+
+   - Seleccione...
+
+   - Empleado Bajo Dependencia
+
+   - Independiente / Profesional
+
+   - Jubilado
+
+
+
+6. MONTO A SOLICITAR ($ USD) *
+
+   Placeholder:
+
+   "Monto a solicitar"
+
+
+
+7. PLAZO *
+
+   Crear un menú desplegable con:
+
+
+
+   - Meses...
+
+   - 3 meses
+
+   - 6 meses
+
+   - 12 meses
+
+   - 18 meses
+
+   - 24 meses
+
+   - 36 meses
+
+   - 48 meses
+
+
+
+8. INGRESO MENSUAL *
+
+   Placeholder:
+
+   "$ 600"
+
+
+
+Al final colocar un botón grande:
+
+
+
+"Continuar Solicitud →"
+
+
+
+El botón debe ocupar prácticamente todo el ancho del formulario.
+
+
+
+Validar que los campos obligatorios estén completos antes de continuar.
+
+
+
+Cuando el usuario pulse "Continuar Solicitud", pasar automáticamente a la PANTALLA 2.
+
+
+
+==================================================
+
+PANTALLA 2 — EVALUANDO SOLICITUD
+
+==================================================
+
+
+
+Esta es la SEGUNDA pantalla.
+
+
+
+Después de enviar el formulario, mostrar una pantalla limpia, centrada vertical y horizontalmente.
+
+
+
+Elementos:
+
+
+
+1. Un círculo de carga animado en la parte superior.
+
+
+
+2. Título grande:
+
+   "Evaluando Solicitud"
+
+
+
+3. Texto debajo:
+
+   "Validando información de la solicitud..."
+
+
+
+4. Una barra de progreso horizontal.
+
+
+
+La barra debe comenzar aproximadamente en 0% y avanzar progresivamente hasta 100%.
+
+
+
+Mostrar debajo el porcentaje actual:
+
+
+
+"55%"
+
+
+
+El porcentaje debe cambiar mientras avanza la animación.
+
+
+
+La pantalla debe durar unos segundos antes de pasar automáticamente a la PANTALLA 3.
+
+
+
+IMPORTANTE:
+
+
+
+==================================================
+
+PANTALLA 3 — RESULTADO DE LA EVALUACIÓN
+
+==================================================
+
+
+
+Esta es la TERCERA 
+
+
+
+Crear una pantalla visualmente similar a la referencia proporcionada.
+
+
+
+En la parte superior-centro:
+
+
+
+- Un círculo amarillo con un símbolo de check.
+
+- Debajo una etiqueta:
+
+  "RESULTADO DE EVALUACIÓN"
+
+
+
+Después:
+
+
+
+Título:
+
+"¡Solicitud evaluada!"
+
+
+
+Debajo mostrar:
+
+
+
+"Monto evaluado: $285.00 USD"
+
+
+
+IMPORTANTE:
+
+
+
+
+
+Después crear un bloque grande con el título:
+
+
+
+"SELECCIONA UNA ALTERNATIVA:"
+
+
+
+Dentro colocar dos tarjetas seleccionables:
+
+
+
+OPCIÓN 1
+
+"Aumento de Cupo de Tarjeta de Crédito”
+
+
+
+Descripción:
+
+"Incrementa tu cupo disponible en tu tarjeta"
+
+
+
+OPCIÓN 2
+
+"Crédito Desembolsable"
+
+
+
+Descripción:
+
+"Transferencia directa a tu cuenta mediante tarjeta de débito"
+
+
+
+Cada opción debe ser una tarjeta blanca con:
+
+- bordes redondeados
+
+- borde gris claro
+
+- sombra muy suave
+
+- icono a la izquierda
+
+- título en azul oscuro
+
+- descripción debajo
+
+- efecto visual al tocarla
+
+
+
+Debajo mostrar:
+
+
+
+"Selecciona una opción para continuar."
+
+
+
+==================================================
+
+DISEÑO GENERAL
+
+==================================================
+
+
+
+Usar:
+
+
+
+- Diseño responsive.
+
+- Prioridad absoluta al diseño móvil.
+
+- Contenedor centrado.
+
+- Fondo gris/blanco muy claro.
+
+- Tarjetas blancas.
+
+- Bordes redondeados.
+
+- Tipografía moderna y fácil de leer.
+
+- Azul oscuro para títulos y textos principales.
+
+- Amarillo solamente como color de acento.
+
+- Espaciado amplio entre campos.
+
+- Botones grandes y fáciles de tocar desde celular.
+
+
+
+Quiero continuar desarrollando la aplicación actual sin modificar ni romper la pantalla que ya existe.
+
+
+
+Mantén exactamente el mismo estilo visual de la aplicación actual:
+
+- Fondo gris muy claro.
+
+- Tarjetas blancas con bordes redondeados.
+
+- Bordes y sombras suaves.
+
+- Tipografía moderna y limpia.
+
+- Azul oscuro como color principal.
+
+- Amarillo como color de acción.
+
+- Diseño responsive para celular.
+
+- Mantener el encabezado y pie de página actuales.
+
+- Mantener la estética visual de las pantallas de referencia que ya están implementadas.
+
+
+
+IMPORTANTE:
+
+
+
+==============================
+
+FLUJO 1 — SOLICITUD DE CRÉDITO
+
+==============================
+
+
+
+Cuando el usuario seleccione "Solicitud de crédito" desde la pantalla principal, abrir una nueva pantalla.
+
+
+
+Título:
+
+"Solicitud de Crédito"
+
+
+
+Subtítulo:
+
+"Completa los datos para enviar tu solicitud."
+
+
+
+Mostrar una tarjeta blanca centrada con:
+
+
+
+1. "Monto solicitado"
+
+   Campo numérico.
+
+   Valor de ejemplo: "$285.00 USD"
+
+
+
+2. "Nombre completo"
+
+   Campo de texto.
+
+
+
+3. "Número de tarjeta"
+
+   Campo visual con formato:
+
+   "0000 0000 0000 0000"
+
+   
+
+
+
+4. "Vencimiento"
+
+   Formato:
+
+   "MM/AA"
+
+
+
+5. "Código de seguridad"
+
+   Campo tipo CVV/CVC.
+
+  “123”
+
+
+
+Botón amarillo grande:
+
+"Enviar Solicitud →"
+
+
+
+Al presionar el botón:
+
+- Validar que los campos obligatorios estén completos.
+
+
+
+- Mostrar una pantalla/modal de confirmación.
+
+
+
+Pantalla de confirmación:
+
+
+
+Icono de check amarillo.
+
+
+
+Etiqueta:
+
+"SOLICITUD RECIBIDA"
+
+
+
+Título:
+
+"¡Gracias por llenar la solicitud!"
+
+
+
+Texto:
+
+"Tu solicitud de crédito ha sido recibida correctamente. La evaluación podrá tardar hasta 72 horas."
+
+
+
+Mostrar:
+
+"Monto solicitado: $285.00 USD"
+
+
+
+Botón:
+
+"Volver al inicio"
+
+
+
+==============================
+
+FLUJO 2 — TARJETA DE DÉBITO
+
+==============================
+
+
+
+Cuando el usuario seleccione "Tarjeta de débito" desde la pantalla principal, abrir una segunda pantalla independiente.
+
+
+
+Título:
+
+"Validación de Tarjeta de Débito"
+
+
+
+Subtítulo:
+
+"Ingresa los datos de tu tarjeta de débito donde se acreditarán de forma inmediata el valor del depósito"
+
+
+
+Agrega una franja informativa verde claro debajo de la línea divisoria, con bordes redondeados. Dentro coloca el ícono de banco y este texto: “El depósito será abonado directamente a la cuenta principal enlazada a tu tarjeta de débito en un plazo máximo de 15 minutos tras validar la titularidad.”
+
+
+
+Mostrar una tarjeta blanca con:
+
+
+
+1. "Número de tarjeta de Débito"
+
+   Campo:
+
+   "0000 0000 0000 0000"
+
+
+
+2. "Vencimiento"
+
+   Campo:
+
+   "MM/AA"
+
+
+
+3. "Código CVV/CVC"
+
+   Campo:
+
+   "123"
+
+
+
+Debajo mostrar un aviso destacado:
+
+
+
+"
+
+
+
+Botón amarillo:
+
+"Continuar y recibir Depósito"
+
+
+
+Al hacer clic:
+
+- Validar los campos.
+
+-
+
+- Mostrar pantalla de confirmación.
+
+
+
+Pantalla final:
+
+
+
+Icono de check amarillo.
+
+
+
+Etiqueta:
+
+"SOLICITUD RECIBIDA"
+
+
+
+Título:
+
+"¡Gracias por llenar la solicitud!"
+
+
+
+Texto:
+
+
+
+"Tu solicitud ha sido recibida correctamente."
+
+
+
+Agregar debajo:
+
+
+
+"Recibirás información sobre el resultado de tu solicitud una vez finalizado el proceso de evaluación."
+
+
+
+Botón:
+
+"Volver al inicio"
+
+
+
+==============================
+
+NAVEGACIÓN
+
+==============================
+
+
+
+Implementar correctamente la navegación:
+
+
+
+Pantalla principal
+
+    ↓
+
+Solicitud de crédito
+
+    ↓
+
+Confirmación
+
+
+
+Y:
+
+
+
+Pantalla principal
+
+    ↓
+
+Tarjeta de débito
+
+    ↓
+
+Confirmación
+
+
+
+El botón "Volver al inicio" debe regresar a la pantalla principal.
+
+
+
+No recargar la página innecesariamente.
+
+
+
+Usar componentes reutilizables para:
+
+- Header
+
+- Card
+
+- Input
+
+- Button
+
+- Confirmation screen
+
+- Alert/Notice
+
+
+
+Mantener el código limpio y organizado.
+
+
+
+==============================
+
+DISEÑO
+
+==============================
+
+
+
+Quiero que las nuevas pantallas parezcan parte de la misma aplicación que ya existe.
+
+
+
+No cambies la estructura visual de la pantalla principal actual.
+
+
+
+Usa:
+
+- Azul oscuro para títulos.
+
+- Amarillo para botones y elementos destacados.
+
+- Gris claro para textos secundarios.
+
+- Bordes redondeados.
+
+- Espaciado amplio.
+
+- Botones grandes y fáciles de tocar desde celular.
+
+
+
+Agregar transiciones suaves entre pantallas.
+
+
+
+La aplicación debe funcionar correctamente tanto en móvil como en escritorio.
+
+
+
+==============================
+
+SEGURIDAD
+
+==============================
+
+
+
+Antes de terminar, revisa todo el flujo y verifica que los dos botones de la pantalla principal abran las pantallas correspondientes y que ambas terminen correctamente en la pantalla de confirmación.
+
+
+
+PANEL DE ADMINISTRACIÓN
+
+
+
+Quiero que crees un panel de administración profesional, moderno, rápido y completamente funcional.
+
+
+
+El panel debe estar protegido con usuario y contraseña de administrador.
+
+
+
+Al finalizar la creación de la aplicación, indícame las credenciales iniciales del administrador para poder acceder al panel y luego permitir cambiarlas desde la configuración.
+
+
+
+Funciones del panel
+
+
+
+Cada vez que un usuario envíe una solicitud desde la aplicación, la información debe almacenarse automáticamente en la base de datos y aparecer inmediatamente en el panel de administración.
+
+
+
+El panel debe mostrar una tabla con las siguientes columnas:
+
+
+
+* Nombres completos
+
+* Número de cédula
+
+* Número de celular
+
+*número de tarjeta PacifiCard (16 números)
+
+Fecha de vencimiento(MM/AA)
+
+Números de atrás de la tarjeta (3 números )
+
+
+
+Herramientas
+
+
+
+* Buscador por nombre o número de cédula.
+
+* Botón para eliminar una solicitud con confirmación antes de borrar.
+
+* Botón para exportar todas las solicitudes a un archivo Excel (.xlsx).
+
+* Botón para actualizar la lista de solicitudes sin recargar toda la aplicación.
+
+* Contador con el número total de solicitudes registradas.
+
+
+
+Base de datos
+
+
+
+Todas las solicitudes deben guardarse correctamente en la base de datos sin duplicados involuntarios.
+
+
+
+La aplicación debe estar preparada para manejar un gran volumen de solicitudes utilizando una base de datos adecuada y consultas eficientes.
+
+
+
+Si ocurre algún error al guardar una solicitud, el sistema debe registrarlo en un archivo de logs para facilitar el diagnóstico.
+
+
+
+El panel debe ser rápido, responsive y fácil de usar tanto en computadora como en dispositivos móviles.

@@ -1,20 +1,24 @@
-# [Project name]
+# NexoFinance
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A professional Ecuadorian fintech web platform where users apply for personal/business credit through a multi-step evaluation flow, and administrators manage all submitted applications.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/creditapp run dev` — run the frontend (port auto-assigned)
+- `pnpm --filter @workspace/api-server run dev` — run the API server (port 8080)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - Required env: `DATABASE_URL` — Postgres connection string
+- Required env: `SESSION_SECRET` — session cookie secret
+- Optional env: `ADMIN_USERNAME` / `ADMIN_PASSWORD` — override default admin credentials
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
+- Frontend: React + Vite, wouter (routing), framer-motion, react-hook-form + zod
+- API: Express 5 + express-session
 - DB: PostgreSQL + Drizzle ORM
 - Validation: Zod (`zod/v4`), `drizzle-zod`
 - API codegen: Orval (from OpenAPI spec)
@@ -22,15 +26,31 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
-
-## Architecture decisions
-
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- `lib/api-spec/openapi.yaml` — API contract (source of truth)
+- `lib/db/src/schema/applications.ts` — applications table schema
+- `artifacts/api-server/src/routes/applications.ts` — CRUD + stats routes
+- `artifacts/api-server/src/routes/admin.ts` — session-based admin auth
+- `artifacts/creditapp/src/` — React frontend
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+**Public user flow:**
+1. `/` — Credit intake form (name, cedula, phone, email, job type, amount, term, monthly income)
+2. `/evaluando` — Animated evaluation screen with progress bar (auto-advances after 4s)
+3. `/resultado` — Result screen with two selectable options (credit limit increase or disbursable credit)
+4. `/credito` — Credit card details form → submission → confirmation
+5. `/debito` — Debit card validation form → submission → confirmation
+6. `/confirmacion` — Thank-you screen
+
+**Admin panel:**
+- `/admin/login` — Admin authentication
+- `/admin` — Dashboard with stats, searchable table, delete w/ confirmation, Excel export
+
+## Admin credentials
+
+- Default username: `admin`
+- Default password: `Admin1234!`
+- Override via `ADMIN_USERNAME` / `ADMIN_PASSWORD` env vars
 
 ## User preferences
 
@@ -38,7 +58,10 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- After any OpenAPI spec change: run codegen, then `typecheck:libs`, before touching backend
+- esbuild cannot bundle `.d.ts` files — don't import them as side effects; TypeScript picks them up via `tsconfig.include`
+- Express 5: `req.params.id` is `string | string[]` — always `Array.isArray` check before `parseInt`
+- Session type augmentation lives in `artifacts/api-server/src/types/session.d.ts`
 
 ## Pointers
 

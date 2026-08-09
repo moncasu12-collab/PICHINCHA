@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Plataforma de Crédito"
+description = "A financial credit request platform where users can apply for personal/business credit, go through an evaluation flow, and choose between credit card limit increase or disbursable credit. Includes an admin panel to manage all submitted applications with search, delete, and export features."
+version = "1.0.0"
+id = "artifacts/creditapp"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18808
+
+[services.development]
+run = "pnpm --filter @workspace/creditapp run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/creditapp", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/creditapp/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18808"
+BASE_PATH = "/"
