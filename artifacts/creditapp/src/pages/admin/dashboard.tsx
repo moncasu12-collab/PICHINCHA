@@ -133,7 +133,7 @@ export default function AdminDashboard() {
     const ws = XLSX.utils.json_to_sheet(exportData);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "Solicitudes");
-    XLSX.writeFile(wb, `NexoFinance_Solicitudes_${format(new Date(), 'yyyyMMdd')}.xlsx`);
+    XLSX.writeFile(wb, `BancoPichincha_Solicitudes_${format(new Date(), 'yyyyMMdd')}.xlsx`);
   };
 
   if (sessionLoading || !session?.success) {
@@ -145,7 +145,7 @@ export default function AdminDashboard() {
       {/* Top Navigation */}
       <header className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between sticky top-0 z-10">
         <div className="flex items-center gap-4">
-          <img src={logo} alt="NexoFinance Logo" className="w-10 h-10 rounded-lg object-cover" />
+          <img src={logo} alt="Banco Pichincha Logo" className="w-10 h-10 rounded-lg object-cover" />
           <h1 className="text-xl font-bold text-secondary hidden sm:block">Panel de Administración</h1>
         </div>
         <Button variant="outline" size="sm" onClick={handleLogout} className="text-gray-600">

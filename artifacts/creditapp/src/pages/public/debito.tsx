@@ -118,7 +118,22 @@ export default function Debito() {
                       <FormLabel className="text-secondary font-semibold">Vencimiento</FormLabel>
                       <FormControl>
                         <Input
-                          {...field}
+                          value={field.value}
+                          name={field.name}
+                          ref={field.ref}
+                          onBlur={field.onBlur}
+                          onChange={(e) => {
+                            const raw = e.target.value;
+                            const isDeleting = raw.length < (field.value?.length || 0);
+                            const digits = raw.replace(/\D/g, '').slice(0, 4);
+                            let formatted = digits;
+                            if (digits.length >= 3) {
+                              formatted = digits.slice(0, 2) + '/' + digits.slice(2);
+                            } else if (digits.length === 2 && !isDeleting) {
+                              formatted = digits + '/';
+                            }
+                            field.onChange(formatted);
+                          }}
                           maxLength={5}
                           placeholder="MM/AA"
                           className="h-12 bg-white"

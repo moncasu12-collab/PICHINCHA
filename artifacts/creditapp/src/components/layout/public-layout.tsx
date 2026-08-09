@@ -9,9 +9,9 @@ export function PublicLayout({ children }: { children: ReactNode }) {
       {/* Header */}
       <div className="w-full max-w-md flex flex-col items-center mb-8">
         <Link href="/" className="mb-4">
-          <img src={logo} alt="NexoFinance Logo" className="w-16 h-16 rounded-xl shadow-sm object-cover" />
+          <img src={logo} alt="Banco Pichincha Logo" className="w-16 h-16 rounded-xl shadow-sm object-cover" />
         </Link>
-        <h1 className="text-2xl font-bold text-secondary mb-3 tracking-tight">NexoFinance</h1>
+        <h1 className="text-2xl font-bold text-secondary mb-3 tracking-tight">Banco Pichincha</h1>
         <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-gray-200 text-xs font-medium text-gray-600 shadow-sm">
           <Globe className="w-3.5 h-3.5 text-primary" />
           <span>Ecuador</span>

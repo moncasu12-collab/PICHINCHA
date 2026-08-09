@@ -48,7 +48,7 @@ export default function AdminLogin() {
     <div className="min-h-[100dvh] flex flex-col items-center justify-center bg-gray-50 px-4">
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
         <div className="text-center mb-8">
-          <img src={logo} alt="NexoFinance Logo" className="w-16 h-16 rounded-xl shadow-sm object-cover mx-auto mb-4" />
+          <img src={logo} alt="Banco Pichincha Logo" className="w-16 h-16 rounded-xl shadow-sm object-cover mx-auto mb-4" />
           <h1 className="text-2xl font-bold text-secondary mb-2">Acceso Administrativo</h1>
           <p className="text-sm text-gray-500">Inicia sesión para gestionar las solicitudes.</p>
         </div>
